@@ -16,14 +16,15 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      # inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.noctalia
     ];
     home-manager.users.${user} = {
       home.file.".config/noctalia/palettes/CatpuccinMacchiatoPinkMod.json" = {
         source = ../config/CatppuccinMacchiatoPinkMod.json;
       };
       imports = [
-        inputs.noctalia.homeModules.default
+        # inputs.noctalia.homeModules.default
       ];
       programs.noctalia = {
         enable = true;
