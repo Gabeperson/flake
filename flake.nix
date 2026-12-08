@@ -10,6 +10,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    niri = {
+      url = "github:epireyn/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # plasma-manager = {
     #   url = "github:nix-community/plasma-manager";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -30,6 +34,7 @@
     inputs@{
       self,
       nixpkgs,
+      niri,
       home-manager,
       ...
     }:
@@ -53,6 +58,7 @@
           };
           modules = [
             inputs.home-manager.nixosModules.home-manager
+            niri.nixosModules.niri
             ./hosts/common.nix
             ./hosts/${host}/configuration.nix
           ];

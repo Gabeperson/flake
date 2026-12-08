@@ -3,6 +3,7 @@
   pkgs,
   lib,
   user,
+  inputs,
   ...
 }:
 let
@@ -14,7 +15,11 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    programs.niri.enable = true;
+    nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+    programs.niri = {
+      enable = true;
+      package = pkgs.niri-unstable;
+    };
     environment.systemPackages = [
       pkgs.xwayland-satellite
       pkgs.kdePackages.polkit-kde-agent-1
@@ -34,7 +39,7 @@ in
           Requisite = [ "graphical-session.target" ];
         };
         Install = {
-          WantedBy = ["graphical-session.target"];
+          WantedBy = [ "graphical-session.target" ];
         };
         Service = {
           ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
