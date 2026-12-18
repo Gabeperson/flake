@@ -1,5 +1,5 @@
 # { config, pkgs, user, host, ... }:
-{ self, ... }:
+{ self,pkgs, ... }:
 {
   imports =
     [
@@ -37,7 +37,7 @@
   features.eyedropper.enable = false;
   features.firejail.enable = false;
   features.vm.enable = false;
-  features.steam.enable = false;
+  features.steam.enable = true;
   features.vscode.enable = true;
   features.foot.enable = true;
   features.r2modman.enable = false;
@@ -48,6 +48,7 @@
   features.cpp.enable = true;
   features.direnv.enable = true;
   features.wireshark.enable = true;
+  features.obsidian.enable = true;
 
   features.swaylock.enable = false;
   features.wayle.enable = false;
@@ -73,6 +74,9 @@
   features.zoom.enable = true;
   features.obs.enable = true;
   features.libreoffice.enable = true;
+  environment.systemPackages = [
+    pkgs.heroic
+  ];
 
 
   # Digicert root CA for Uni wifi

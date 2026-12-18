@@ -46,6 +46,7 @@
     ./kdenlive.nix
     ./davinci-resolve.nix
     ./wireshark.nix
+    ./obsidian.nix
 
     ./niri.nix
     ./ashell.nix
